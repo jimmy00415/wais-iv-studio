@@ -788,3 +788,13 @@ $("about-btn").onclick = () => $("about").showModal();
 $("close-about").onclick = () => $("about").close();
 loadLocal();
 savedControls();
+const studySession = new URLSearchParams(location.hash.slice(1)).get("session");
+if (studySession && /^[\w-]{32}$/.test(studySession)) {
+  if (session !== studySession) {
+    draft = null;
+    memoryMode = "audio";
+  }
+  session = studySession;
+  saveLocal();
+  resume();
+}

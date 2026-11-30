@@ -1,12 +1,13 @@
 "use strict";
 
 const practice = {
+  bank: "v2",
   id: null,
   choice: null,
   request: null,
 };
 const element = id => document.getElementById(id);
-const apiBase = (window.EXAM_API_BASE || location.origin).replace(/\/$/, "") + "/api/matrix-bank/v1/";
+const apiBase = (window.EXAM_API_BASE || location.origin).replace(/\/$/, "") + "/api/matrix-bank/";
 
 async function requestItem(path, signal, body) {
   const options = {signal, cache: "no-store", credentials: "omit"};
@@ -15,7 +16,7 @@ async function requestItem(path, signal, body) {
     options.headers = {"Content-Type": "application/json"};
     options.body = JSON.stringify(body);
   }
-  const response = await fetch(apiBase + path, options);
+  const response = await fetch(apiBase + practice.bank + "/" + path, options);
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || "The matrix service could not complete this request.");
   return data;
@@ -29,6 +30,7 @@ function displayError(error, retry) {
 
 function itemURL(id) {
   const url = new URL(location.href);
+  url.searchParams.set("bank", practice.bank);
   url.searchParams.set("id", String(id));
   url.hash = "";
   return url.href;
@@ -54,7 +56,8 @@ async function loadMatrix(requestedID, push = false) {
   element("load-error").replaceChildren();
 
   try {
-    if (requestedID !== null && !/^(0|[1-9]\d{0,10})$/.test(requestedID)) {
+    if (!["v1", "v2"].includes(practice.bank)) throw new Error("Unknown matrix bank.");
+    if (requestedID !== null && !/^(0|[1-9]\d{0,15})$/.test(requestedID)) {
       throw new Error("This link needs a numeric item ID. Draw another item to start.");
     }
     const data = await requestItem(requestedID ?? "random", controller.signal);
@@ -133,6 +136,10 @@ element("copy-item").addEventListener("click", async () => {
     element("copy-status").textContent = "Copy this item link: " + url;
   }
 });
-const openCurrentAddress = () => loadMatrix(new URL(location.href).searchParams.get("id"));
+const openCurrentAddress = () => {
+  const params = new URL(location.href).searchParams;
+  practice.bank = params.get("bank") ?? (params.has("id") ? "v1" : "v2");
+  return loadMatrix(params.get("id"));
+};
 window.addEventListener("popstate", openCurrentAddress);
 openCurrentAddress();

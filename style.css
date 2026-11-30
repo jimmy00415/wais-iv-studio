@@ -187,10 +187,11 @@ footer .wrap {
   margin: 24px 0 30px;
 }
 .start-form {
-  display: flex;
-  align-items: end;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 195px) 81px;
+  gap: 8px 12px;
 }
+.mode-field,
 .age-field {
   display: grid;
   gap: 4px;
@@ -200,17 +201,63 @@ label,
   font-size: 0.9rem;
   font-weight: 600;
 }
-.age-field label {
+.age-field label,
+.mode-field label {
   font-size: 0.8rem;
 }
+.mode-field select,
 .age-field input {
-  width: 81px;
   padding: 10px 8px 10px 13px;
   height: 48px;
   border: 1px solid #a4b1a1;
   border-radius: 7px;
   background: transparent;
   color: var(--ink);
+  width: 100%;
+}
+.start-form .mode-summary {
+  grid-column: 1/-1;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.supplements {
+  grid-column: 1/-1;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+.supplements summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 650;
+}
+.supplements fieldset {
+  display: grid;
+  gap: 5px;
+  border: 0;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.supplements legend {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.supplements label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  font-size: 0.88rem;
+}
+.supplements input {
+  accent-color: var(--green);
+}
+.supplements label:has(:disabled) {
+  color: var(--muted);
+  text-decoration: line-through;
 }
 .primary,
 .secondary,
@@ -233,6 +280,8 @@ label,
   background: #275944;
 }
 .start-form .primary {
+  grid-column: 1/-1;
+  justify-self: start;
   height: 48px;
   padding-inline: 22px;
 }
@@ -799,6 +848,9 @@ select {
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin: 20px 0;
+}
+.result-grid.with-supplements {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .metric {
   border: 1px solid var(--line);

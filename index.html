@@ -47,6 +47,13 @@
               of original tasks.
             </p>
             <form class="start-form" id="generate-form">
+              <div class="mode-field">
+                <label for="exam-mode">Exam mode</label>
+                <select id="exam-mode" name="mode" aria-describedby="mode-summary">
+                  <option value="core_assessment" selected>Core assessment</option>
+                  <option value="full_practice">Full practice</option>
+                </select>
+              </div>
               <div class="age-field">
                 <label for="age">Your age</label
                 ><input
@@ -61,6 +68,21 @@
                   aria-describedby="age-help"
                 />
               </div>
+              <p class="mode-summary" id="mode-summary" aria-live="polite">
+                10 subtests · 212 screens. Scores at the end.
+              </p>
+              <details class="supplements" id="supplements">
+                <summary>Add supplemental subtests</summary>
+                <fieldset>
+                  <legend>Optional subtests</legend>
+                  <label><input type="checkbox" value="letter_number_sequencing" data-screens="30" data-max-age="69" /> Letter-number sequencing</label>
+                  <label><input type="checkbox" value="figure_weights" data-screens="27" data-max-age="69" /> Figure weights</label>
+                  <label><input type="checkbox" value="comprehension" data-screens="18" /> Comprehension</label>
+                  <label><input type="checkbox" value="cancellation" data-screens="2" data-max-age="69" /> Cancellation</label>
+                  <label><input type="checkbox" value="picture_completion" data-screens="24" /> Picture completion</label>
+                  <p class="fine" id="supplement-age-note" hidden>Three subtests are available only at ages 16–69.</p>
+                </fieldset>
+              </details>
               <button class="primary" id="generate-btn" type="submit">
                 Generate exam <span aria-hidden="true">↗</span>
               </button>
@@ -178,7 +200,9 @@
         <h2 id="about-heading">About this exam</h2>
         <p>
           Each exam contains original, automatically generated tasks across four
-          cognitive domains. Your age determines which subtests are included.
+          cognitive domains. Core assessment includes ten subtests and any
+          supplemental subtests you add. Full practice includes all subtests
+          available for your age.
         </p>
         <p>
           Scores report performance on this form. The tasks have no clinical

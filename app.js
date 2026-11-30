@@ -131,6 +131,36 @@ function savedControls() {
     );
   }
 }
+function updateModeSummary() {
+  const age = $("age").valueAsNumber;
+  const isCore = $("exam-mode").value === "core_assessment";
+  const supplements = $("supplements");
+  supplements.hidden = !isCore;
+  let extraCount = 0, extraScreens = 0, restricted = false;
+  for (const input of supplements.querySelectorAll("input")) {
+    input.disabled = Boolean(input.dataset.maxAge && age > Number(input.dataset.maxAge));
+    if (input.disabled) {
+      input.checked = false;
+      restricted = true;
+    }
+    if (input.checked) {
+      extraCount++;
+      extraScreens += Number(input.dataset.screens);
+    }
+  }
+  $("supplement-age-note").hidden = !restricted;
+  let summary = "10 subtests · 212 screens. Scores at the end.";
+  if (isCore && extraCount) {
+    summary = (10 + extraCount) + " subtests · 212 core screens + " + extraScreens +
+      " supplemental. Scores at the end.";
+  } else if (!isCore) {
+    const coverage = $("age").validity.valid
+      ? (age < 70 ? "15 subtests · 313 screens." : "12 subtests · 254 screens.")
+      : "All age-eligible subtests.";
+    summary = coverage + " Feedback after each response.";
+  }
+  $("mode-summary").textContent = summary;
+}
 function forget() {
   if (!window.confirm("Remove the saved exam link from this device?")) return;
   session = view = draft = null;
@@ -162,7 +192,7 @@ function examCard(titleText, eyebrow, sidebar = true) {
   const index = view?.index || 0,
     total = view?.total || 0;
   side.append(
-    el("span", "Your exam", "metric-label"),
+    el("span", view?.mode === "core_assessment" ? "Core assessment" : "Full practice", "metric-label"),
     el("strong", "Progress"),
     el("small", index + " of " + total + " items saved"),
   );
@@ -242,7 +272,15 @@ async function generate(event) {
   $("landing-status").className = "notice";
   $("landing-status").textContent = "Generating your exam…";
   try {
-    const data = await api("/forms", { age: Number($("age").value) });
+    const settings = {
+      age: $("age").valueAsNumber,
+      mode: $("exam-mode").value,
+    };
+    if (settings.mode === "core_assessment") {
+      settings.supplemental_subtests = [...$("supplements").querySelectorAll("input:checked:not(:disabled)")]
+        .map((input) => input.value);
+    }
+    const data = await api("/forms", settings);
     if (epoch !== version) return;
     view = data;
     session = data.session;
@@ -590,6 +628,32 @@ function activeItem(data) {
     tick();
   }
 }
+function submissionFeedback(data) {
+  if (data.mode === "core_assessment") return el("p", "Response recorded.", "note");
+  const f = data.feedback;
+  const box = el("div", "", "feedback" + (f.correct ? "" : " other"));
+  const result =
+    f.status === "skipped"
+      ? "Item skipped"
+      : f.status === "timeout"
+        ? "Time expired"
+        : f.correct
+          ? "Correct answer"
+          : f.points > 0
+            ? "Partially correct"
+            : "Incorrect answer";
+  box.append(
+    el("strong", result),
+    el(
+      "p",
+      f.points +
+        " of " +
+        f.possible +
+        (f.possible === 1 ? " point earned." : " points earned."),
+    ),
+  );
+  return box;
+}
 async function send(status, response) {
   const index = view.index,
     prev = view.current;
@@ -605,37 +669,15 @@ async function send(status, response) {
     view = data;
     draft = null;
     saveLocal();
-    const f = data.feedback;
     const card = examCard(
       prev.subtest,
       "Item " + (index + 1) + " of " + view.total,
     ).main;
-    const box = el("div", "", "feedback" + (f.correct ? "" : " other"));
-    const result =
-      f.status === "skipped"
-        ? "Item skipped"
-        : f.status === "timeout"
-          ? "Time expired"
-          : f.correct
-            ? "Correct answer"
-            : f.points > 0
-              ? "Partially correct"
-              : "Incorrect answer";
-    box.append(
-      el("strong", result),
-      el(
-        "p",
-        f.points +
-          " of " +
-          f.possible +
-          (f.possible === 1 ? " point earned." : " points earned."),
-      ),
-    );
     const actions = el("div", "", "actions");
     actions.append(
       btn(view.current ? "Next item →" : "View results →", "primary", showNext),
     );
-    card.append(box, actions);
+    card.append(submissionFeedback(data), actions);
   } catch (e) {
     if (epoch === version)
       errorScreen(e, e.status === 409 ? resume : () => send(status, response));
@@ -658,8 +700,17 @@ async function results() {
       ),
     );
     const metrics = el("div", "", "result-grid");
+    const groups = view.mode === "core_assessment" ? data.score_groups : null;
+    const pointTotals = groups?.core
+      ? [["Core task points", groups.core.points + " / " + groups.core.possible]]
+      : [["Task points", data.points + " / " + data.possible]];
+    if (groups?.supplemental?.count) {
+      metrics.classList.add("with-supplements");
+      const extra = groups.supplemental;
+      pointTotals.push(["Supplemental task points", extra.points + " / " + extra.possible]);
+    }
     for (const [label, value] of [
-      ["Task points", data.points + " / " + data.possible],
+      ...pointTotals,
       ["Fully correct", data.correct],
       ["Items in exam", data.total],
     ]) {
@@ -727,6 +778,10 @@ $("brand").addEventListener("click", (e) => {
   home();
 });
 $("generate-form").addEventListener("submit", generate);
+$("exam-mode").addEventListener("change", updateModeSummary);
+$("age").addEventListener("input", updateModeSummary);
+$("supplements").addEventListener("change", updateModeSummary);
+updateModeSummary();
 $("next-sample").onclick = () => changeSample(1);
 $("prev-sample").onclick = () => changeSample(-1);
 $("about-btn").onclick = () => $("about").showModal();

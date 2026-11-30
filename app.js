@@ -42,19 +42,19 @@ async function api(path, body) {
   return data;
 }
 const sessionPath = action => "/forms/" + session + (action ? "/" + action : "");
-function tidy(text) { return String(text || "").replaceAll("_"," "); }
 
 const examples = [
   ["block_design","Block design","An original red-and-white square pattern assembled from nine tiles."],
   ["matrix_reasoning","Matrix reasoning","A three-by-three pattern with a missing final cell and response options."],
   ["figure_weights","Figure weights","A set of balanced scales and groups of shapes to compare."],
+  ["visual_puzzles","Visual puzzles","An original multicolor target and six colored pieces to compare."],
 ];
 let sample = 0;
 function changeSample(direction) {
   sample = (sample + direction + examples.length) % examples.length;
   const [task,name,alt] = examples[sample];
   $("sample-image").src = "samples/" + task + ".svg"; $("sample-image").alt = alt;
-  $("preview-stage").dataset.sample = task; $("sample-index").textContent = "0" + (sample+1) + " / 03"; $("sample-name").textContent = name;
+  $("preview-stage").dataset.sample = task; $("sample-index").textContent = "0" + (sample+1) + " / 0" + examples.length; $("sample-name").textContent = name;
 }
 function savedControls() {
   const box = $("saved"); box.replaceChildren(); box.hidden = !session;

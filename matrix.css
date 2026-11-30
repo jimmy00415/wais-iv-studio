@@ -1,0 +1,56 @@
+.matrix-page {
+  min-height: calc(100vh - 142px);
+  padding-block: clamp(36px, 6vw, 76px);
+}
+.matrix-heading, .diagram-heading, .practice-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.matrix-heading { align-items: end; margin-bottom: clamp(20px, 3vw, 36px); }
+.matrix-heading .eyebrow { margin: 0 0 12px; }
+.matrix-heading h1, .answer-card h2 {
+  margin: 0;
+  font: 400 clamp(3.6rem, 7vw, 6.5rem)/.95 var(--serif);
+  letter-spacing: -.045em;
+}
+.bank-description { max-width: 31ch; margin: 0; color: var(--muted); }
+.bank-description strong { color: var(--green); font-weight: 700; white-space: nowrap; }
+.matrix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(255px, .85fr);
+  gap: 18px;
+  align-items: start;
+}
+.diagram-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #fff;
+  padding: clamp(14px, 2vw, 25px);
+}
+.diagram-heading { margin: 0 0 12px; font-size: .8rem; color: var(--muted); }
+.diagram-heading a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+#diagram { min-height: 210px; display: grid; align-items: center; }
+#diagram svg { display: block; width: 100%; height: auto; max-height: 72vh; }
+.answer-card { padding: clamp(18px, 2.4vw, 32px); }
+.answer-card h2 { font-size: clamp(2.2rem, 3.5vw, 3.3rem); }
+.answer-card .prompt { font-size: 1rem; }
+.answer-card .options { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.answer-card .choice { justify-content: center; position: relative; padding: 10px 4px; min-height: 44px; font-weight: 650; }
+.answer-card .choice input { position: absolute; opacity: 0; }
+.answer-card .choice:focus-within { outline: 3px solid var(--rust); outline-offset: 1px; }
+.answer-card .choice:has(:checked) { background: var(--green); color: white; }
+.answer-card .primary { margin-top: 16px; }
+.practice-actions { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; justify-content: start; }
+#copy-status:empty, #load-error:empty { display: none; }
+#copy-status { overflow-wrap: anywhere; }
+#load-error { color: #923e29; }
+@media(max-width: 680px) {
+  .matrix-page { padding-block: 29px; }
+  .matrix-heading { display: block; }
+  .bank-description { max-width: 48ch; margin-top: 12px; font-size: .92rem; }
+  .matrix-layout { grid-template-columns: 1fr; gap: 12px; }
+  #diagram { min-height: 150px; }
+}

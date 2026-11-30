@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f1">
+    <meta name="description" content="Draw a matrix reasoning item, choose an answer, and check it. Each matrix has a shareable address.">
+    <title>Matrix practice · Cognitive Studio</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="matrix.css">
+    <script src="config.js" defer></script>
+    <script src="items.js" defer></script>
+    <script src="matrix.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar"><div class="wrap header-inner">
+      <a href="./" class="brand" aria-label="Cognitive Studio home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Cognitive Studio
+      </a>
+      <nav aria-label="Main navigation"><a href="./">Full exam <span aria-hidden="true">↗</span></a></nav>
+    </div></header>
+    <main id="main" class="wrap matrix-page" tabindex="-1">
+      <div class="matrix-heading">
+        <div><p class="eyebrow"><span class="rule"></span>Perceptual reasoning</p><h1>Matrix practice</h1></div>
+        <p class="bank-description">Draw from <strong id="bank-capacity">50,000,500,000</strong> original matrix items. Share the item link to give someone the same puzzle.</p>
+      </div>
+      <div class="matrix-layout">
+        <section class="diagram-card" aria-label="Matrix and answer options" aria-busy="true" id="diagram-card">
+          <div class="diagram-heading"><span class="metric-label">Matrix item</span><a id="item-address" hidden></a></div>
+          <div id="diagram"><p class="note">Loading matrix…</p></div>
+        </section>
+        <section class="work-card answer-card" aria-labelledby="question-heading">
+          <h2 id="question-heading">Your answer</h2>
+          <p class="prompt" id="prompt"></p>
+          <form id="practice-answer" hidden>
+            <div id="choices"></div>
+            <button class="primary" type="submit" id="check-answer" disabled>Check answer</button>
+          </form>
+          <div id="feedback" role="status" aria-live="polite"></div>
+          <div id="load-error" role="alert"></div>
+          <div class="practice-actions">
+            <button type="button" id="draw-another" class="secondary">Draw another item <span aria-hidden="true">↻</span></button>
+            <button type="button" id="copy-item" class="text-button" hidden>Copy item link</button>
+          </div>
+          <p class="note" id="copy-status" role="status"></p>
+        </section>
+      </div>
+    </main>
+    <footer><div class="wrap"><span>Cognitive Studio</span><span>Original research tasks inspired by the WAIS-IV structure.</span></div></footer>
+    <noscript><p class="wrap">Enable JavaScript to load and check a matrix item.</p></noscript>
+  </body>
+</html>

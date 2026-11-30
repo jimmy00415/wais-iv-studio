@@ -1,62 +1,201 @@
 <!doctype html>
 <html lang="en-US">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f1">
-  <meta name="description" content="Generate an original English-language cognitive exam and see your results across four areas.">
-  <title>Cognitive Studio · Cognitive exam</title>
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="config.js" defer></script>
-  <script src="items.js" defer></script>
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="topbar"><div class="wrap header-inner">
-    <a href="#overview" class="brand" id="brand" aria-label="Cognitive Studio home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Cognitive Studio</a>
-    <nav aria-label="Main navigation"><a href="#domains" id="guide-link">Task guide</a><button class="nav-button" id="about-btn">About</button></nav>
-  </div></header>
-  <main id="main" tabindex="-1">
-    <div id="landing">
-      <section class="wrap hero" aria-labelledby="overview" id="hero">
-        <div class="intro">
-          <p class="eyebrow"><span class="rule"></span>Adult cognitive assessment</p>
-          <h1 id="overview">The cognitive<br><em>exam.</em></h1>
-          <p class="lede">Explore how you reason, remember, and spot patterns in a new set of original tasks.</p>
-          <form class="start-form" id="generate-form">
-            <div class="age-field"><label for="age">Your age</label><input id="age" name="age" type="number" min="16" max="90" step="1" value="30" required aria-describedby="age-help"></div>
-            <button class="primary" id="generate-btn" type="submit">Generate exam <span aria-hidden="true">↗</span></button>
-          </form>
-          <p class="fine" id="age-help">Ages 16–90 <span>·</span> English (US)</p>
-          <div id="saved" hidden></div>
-          <p class="notice" id="landing-status" role="status"></p>
-        </div>
-        <div class="preview" aria-label="Examples from the task generator">
-          <div class="preview-top"><span><i aria-hidden="true"></i> Stimulus preview</span><span id="sample-index">01 / 04</span></div>
-          <div class="preview-stage" id="preview-stage">
-            <div class="paper-back paper-back-one" aria-hidden="true"></div><div class="paper-back paper-back-two" aria-hidden="true"></div>
-            <div class="sample-paper"><img id="sample-image" src="samples/block_design.svg" alt="An original red-and-white square pattern assembled from nine tiles."></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f1" />
+    <meta
+      name="description"
+      content="Generate an original English-language cognitive exam and see your results across four areas."
+    />
+    <title>Cognitive Studio · Cognitive exam</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="config.js" defer></script>
+    <script src="items.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap header-inner">
+        <a
+          href="#overview"
+          class="brand"
+          id="brand"
+          aria-label="Cognitive Studio home"
+          ><span class="brand-mark" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i></span
+          >Cognitive Studio</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#domains" id="guide-link">Task guide</a
+          ><button class="nav-button" id="about-btn">About</button>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="landing">
+        <section class="wrap hero" aria-labelledby="overview" id="hero">
+          <div class="intro">
+            <p class="eyebrow">
+              <span class="rule"></span>Adult cognitive assessment
+            </p>
+            <h1 id="overview">The cognitive<br /><em>exam.</em></h1>
+            <p class="lede">
+              Explore how you reason, remember, and spot patterns in a new set
+              of original tasks.
+            </p>
+            <form class="start-form" id="generate-form">
+              <div class="age-field">
+                <label for="age">Your age</label
+                ><input
+                  id="age"
+                  name="age"
+                  type="number"
+                  min="16"
+                  max="90"
+                  step="1"
+                  value="30"
+                  required
+                  aria-describedby="age-help"
+                />
+              </div>
+              <button class="primary" id="generate-btn" type="submit">
+                Generate exam <span aria-hidden="true">↗</span>
+              </button>
+            </form>
+            <p class="fine" id="age-help">
+              Ages 16–90 <span>·</span> English (US)
+            </p>
+            <div id="saved" hidden></div>
+            <p class="notice" id="landing-status" role="status"></p>
           </div>
-          <div class="preview-foot"><div><span class="preview-label">Sample task</span><strong id="sample-name">Block design</strong></div>
-            <div class="sample-controls"><button type="button" id="prev-sample" aria-label="Previous sample">←</button><button type="button" id="next-sample" aria-label="Next sample">→</button></div>
+          <div class="preview" aria-label="Examples from the task generator">
+            <div class="preview-top">
+              <span><i aria-hidden="true"></i> Stimulus preview</span
+              ><span id="sample-index">01 / 04</span>
+            </div>
+            <div class="preview-stage" id="preview-stage">
+              <div class="paper-back paper-back-one" aria-hidden="true"></div>
+              <div class="paper-back paper-back-two" aria-hidden="true"></div>
+              <div class="sample-paper">
+                <img
+                  id="sample-image"
+                  src="samples/block_design.svg"
+                  alt="An original red-and-white square pattern assembled from nine tiles."
+                />
+              </div>
+            </div>
+            <div class="preview-foot">
+              <div>
+                <span class="preview-label">Sample task</span
+                ><strong id="sample-name">Block design</strong>
+              </div>
+              <div class="sample-controls">
+                <button
+                  type="button"
+                  id="prev-sample"
+                  aria-label="Previous sample"
+                >
+                  ←</button
+                ><button
+                  type="button"
+                  id="next-sample"
+                  aria-label="Next sample"
+                >
+                  →
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-      <section class="guide" id="domains" aria-labelledby="guide-title"><div class="wrap">
-        <div class="guide-head"><h2 id="guide-title">What the exam measures</h2><span>Four cognitive domains</span></div>
-        <div class="domain-grid">
-          <details><summary><span class="domain-icon verbal" aria-hidden="true">Aa</span><strong>Verbal comprehension</strong><span class="expand" aria-hidden="true">+</span></summary><p>Find relationships between words and use general knowledge. Tasks include vocabulary, similarities, information, and comprehension.</p></details>
-          <details><summary><span class="domain-icon perceptual" aria-hidden="true">◈</span><strong>Perceptual reasoning</strong><span class="expand" aria-hidden="true">+</span></summary><p>Build patterns, complete matrices, balance figures, and solve visual puzzles.</p></details>
-          <details><summary><span class="domain-icon memory" aria-hidden="true">≋</span><strong>Working memory</strong><span class="expand" aria-hidden="true">+</span></summary><p>Recall sequences, rearrange digits and letters, and complete mental arithmetic.</p></details>
-          <details><summary><span class="domain-icon speed" aria-hidden="true">↯</span><strong>Processing speed</strong><span class="expand" aria-hidden="true">+</span></summary><p>Scan, match, and mark symbols on timed sheets.</p></details>
-        </div>
-      </div></section>
-    </div>
-    <div id="exam" class="wrap exam-wrap" hidden></div>
-  </main>
-  <footer><div class="wrap"><span>Cognitive Studio</span><span>Original research tasks inspired by the WAIS-IV structure.</span></div></footer>
-  <dialog id="about" aria-labelledby="about-heading"><div class="dialog-body"><h2 id="about-heading">About this exam</h2><p>Each exam contains original, automatically generated tasks across four cognitive domains. Your age determines which subtests are included.</p><p>Scores report performance on this form. The tasks have no clinical norms or validated IQ conversion. Cognitive Studio is an independent research project.</p><p>Your browser saves a session link on this device so you can return. The server keeps your age, scored item results, and progress for up to seven days.</p><button class="primary" id="close-about">Close</button></div></dialog>
-  <noscript><p class="wrap">Enable JavaScript to generate and take an exam.</p></noscript>
-</body></html>
+        </section>
+        <section class="guide" id="domains" aria-labelledby="guide-title">
+          <div class="wrap">
+            <div class="guide-head">
+              <h2 id="guide-title">What the exam measures</h2>
+              <span>Four cognitive domains</span>
+            </div>
+            <div class="domain-grid">
+              <details>
+                <summary>
+                  <span class="domain-icon verbal" aria-hidden="true">Aa</span
+                  ><strong>Verbal comprehension</strong
+                  ><span class="expand" aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  Find relationships between words and use general knowledge.
+                  Tasks include vocabulary, similarities, information, and
+                  comprehension.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  <span class="domain-icon perceptual" aria-hidden="true"
+                    >◈</span
+                  ><strong>Perceptual reasoning</strong
+                  ><span class="expand" aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  Build patterns, complete matrices, balance figures, and solve
+                  visual puzzles.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  <span class="domain-icon memory" aria-hidden="true">≋</span
+                  ><strong>Working memory</strong
+                  ><span class="expand" aria-hidden="true">+</span>
+                </summary>
+                <p>
+                  Recall sequences, rearrange digits and letters, and complete
+                  mental arithmetic.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  <span class="domain-icon speed" aria-hidden="true">↯</span
+                  ><strong>Processing speed</strong
+                  ><span class="expand" aria-hidden="true">+</span>
+                </summary>
+                <p>Scan, match, and mark symbols on timed sheets.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div id="exam" class="wrap exam-wrap" hidden></div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>Cognitive Studio</span
+        ><span>Original research tasks inspired by the WAIS-IV structure.</span>
+      </div>
+    </footer>
+    <dialog id="about" aria-labelledby="about-heading">
+      <div class="dialog-body">
+        <h2 id="about-heading">About this exam</h2>
+        <p>
+          Each exam contains original, automatically generated tasks across four
+          cognitive domains. Your age determines which subtests are included.
+        </p>
+        <p>
+          Scores report performance on this form. The tasks have no clinical
+          norms or validated IQ conversion. Cognitive Studio is an independent
+          research project.
+        </p>
+        <p>
+          Your browser saves a session link on this device so you can return.
+          The server keeps your age, scored item results, and progress for up to
+          seven days.
+        </p>
+        <button class="primary" id="close-about">Close</button>
+      </div>
+    </dialog>
+    <noscript
+      ><p class="wrap">
+        Enable JavaScript to generate and take an exam.
+      </p></noscript
+    >
+  </body>
+</html>

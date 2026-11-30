@@ -93,21 +93,9 @@ const examples = [
     "Block design",
     "An original red-and-white square pattern assembled from nine tiles.",
   ],
-  [
-    "matrix_reasoning",
-    "Matrix reasoning",
-    "A three-by-three pattern with a missing final cell and response options.",
-  ],
-  [
-    "figure_weights",
-    "Figure weights",
-    "A set of balanced scales and groups of shapes to compare.",
-  ],
-  [
-    "visual_puzzles",
-    "Visual puzzles",
-    "An original multicolor target and six colored pieces to compare.",
-  ],
+  ["vocabulary", "Vocabulary", "A word in a sentence followed by four possible meanings."],
+  ["arithmetic", "Arithmetic", "Four numbered trays of counters for a quantity question."],
+  ["symbol_search", "Symbol search", "Four rows from a timed sheet with target and search glyphs."],
 ];
 let sample = 0;
 function changeSample(direction) {
@@ -157,7 +145,7 @@ function updateModeSummary() {
     const coverage = $("age").validity.valid
       ? (age < 70 ? "15 subtests · 313 screens." : "12 subtests · 254 screens.")
       : "All age-eligible subtests.";
-    summary = coverage + " Feedback after each response.";
+    summary = coverage + ($("exam-mode").value === "full_practice" ? " Feedback after each response." : " Scores at the end.");
   }
   $("mode-summary").textContent = summary;
 }
@@ -192,7 +180,7 @@ function examCard(titleText, eyebrow, sidebar = true) {
   const index = view?.index || 0,
     total = view?.total || 0;
   side.append(
-    el("span", view?.mode === "core_assessment" ? "Core assessment" : "Full practice", "metric-label"),
+    el("span", { full_assessment: "Full assessment", core_assessment: "Core assessment", full_practice: "Full practice" }[view?.mode], "metric-label"),
     el("strong", "Progress"),
     el("small", index + " of " + total + " items saved"),
   );
@@ -629,7 +617,7 @@ function activeItem(data) {
   }
 }
 function submissionFeedback(data) {
-  if (data.mode === "core_assessment") return el("p", "Response recorded.", "note");
+  if (data.mode !== "full_practice") return el("p", "Response recorded.", "note");
   const f = data.feedback;
   const box = el("div", "", "feedback" + (f.correct ? "" : " other"));
   const result =
@@ -700,7 +688,7 @@ async function results() {
       ),
     );
     const metrics = el("div", "", "result-grid");
-    const groups = view.mode === "core_assessment" ? data.score_groups : null;
+    const groups = data.score_groups;
     const pointTotals = groups?.core
       ? [["Core task points", groups.core.points + " / " + groups.core.possible]]
       : [["Task points", data.points + " / " + data.possible]];

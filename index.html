@@ -50,7 +50,8 @@
               <div class="mode-field">
                 <label for="exam-mode">Exam mode</label>
                 <select id="exam-mode" name="mode" aria-describedby="mode-summary">
-                  <option value="core_assessment" selected>Core assessment</option>
+                  <option value="full_assessment" selected>Full assessment</option>
+                  <option value="core_assessment">Core assessment</option>
                   <option value="full_practice">Full practice</option>
                 </select>
               </div>
@@ -69,9 +70,9 @@
                 />
               </div>
               <p class="mode-summary" id="mode-summary" aria-live="polite">
-                10 subtests · 212 screens. Scores at the end.
+                15 subtests · 313 screens. Scores at the end.
               </p>
-              <details class="supplements" id="supplements">
+              <details class="supplements" id="supplements" hidden>
                 <summary>Add supplemental subtests</summary>
                 <fieldset>
                   <legend>Optional subtests</legend>
@@ -136,7 +137,7 @@
         <section class="guide" id="domains" aria-labelledby="guide-title">
           <div class="wrap">
             <div class="guide-head">
-              <h2 id="guide-title">What the exam measures</h2>
+              <h2 id="guide-title">Tasks in the exam</h2>
               <span>Four cognitive domains</span>
             </div>
             <div class="domain-grid">
@@ -160,8 +161,8 @@
                   ><span class="expand" aria-hidden="true">+</span>
                 </summary>
                 <p>
-                  Build patterns, complete matrices, balance figures, and solve
-                  visual puzzles.
+                  Build patterns, complete matrices, balance figures, solve
+                  visual puzzles, and identify missing picture details.
                 </p>
               </details>
               <details>
@@ -200,9 +201,9 @@
         <h2 id="about-heading">About this exam</h2>
         <p>
           Each exam contains original, automatically generated tasks across four
-          cognitive domains. Core assessment includes ten subtests and any
-          supplemental subtests you add. Full practice includes all subtests
-          available for your age.
+          cognitive domains. Full assessment includes every subtest available for your age
+          and shows scores at the end. Core assessment includes ten subtests and any
+          supplements you choose. Full practice gives feedback after each response.
         </p>
         <p>
           Scores report performance on this form. The tasks have no clinical
